@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category }} - Gossip Hub{% endblock %}
+
+{% block content %}
+    {% for item in news %}
+    <div class="card">
+        <img src="{{ item.image_url or 'https://via.placeholder.com/400x200' }}" alt="Celebrity" class="w-full h-48 object-cover mb-2">
+        <h2 class="text-xl glamour">{{ item.headline }}</h2>
+        <p>{{ item.snippet }}</p>
+        <a href="/article/{{ item.id }}" class="text-gold">Read More</a>
+    </div>
+    {% endfor %}
+{% endblock %}

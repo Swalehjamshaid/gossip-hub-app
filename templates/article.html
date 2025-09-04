@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <article class="max-w-4xl mx-auto col-span-full">
+        <img src="{{ item.image_url or 'https://via.placeholder.com/800x400' }}" alt="Celebrity" class="w-full h-64 object-cover mb-4">
+        <h1 class="text-3xl glamour">{{ item.headline }}</h1>
+        <p class="mt-4">{{ item.full_content }}</p>
+        <!-- Image Gallery/Slideshow: For now, single image; add if multiple -->
+        <div class="gallery mt-8">
+            <!-- Example: Add more imgs if item has gallery list -->
+        </div>
+    </article>
+{% endblock %}

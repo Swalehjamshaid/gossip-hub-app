@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gossip Hub{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body { background-color: black; color: white; font-family: Arial, sans-serif; }
+        .glamour { color: gold; }
+        .card { background-color: #ff0000; /* red */ border: 1px solid gold; padding: 1rem; border-radius: 0.5rem; }
+        header { text-align: center; margin-bottom: 2rem; }
+        nav a { margin: 0 1rem; color: gold; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        .trending-bar span { margin: 0 0.5rem; color: gold; }
+    </style>
+</head>
+<body class="p-4">
+    <header>
+        <h1 class="text-4xl glamour">Gossip Hub - Hot Scoops & Scandals!</h1>
+        <nav class="mt-4">
+            <a href="/category/Scandals">🔥 Scandals</a>
+            <a href="/category/Relationships">❤️ Relationships</a>
+            <a href="/category/Hollywood-Bollywood">🎬 Hollywood/Bollywood</a>
+            <a href="/category/Global-Stars">🌍 Global Stars</a>
+        </nav>
+        <div class="trending-bar mt-4">
+            <span>#Scandal</span> <span>#RumorAlert</span> <span>#Celebrity</span>
+        </div>
+        <form action="/search" method="get" class="mt-4">
+            <input type="text" name="q" placeholder="Search archives..." class="bg-gray-800 text-white p-2 rounded">
+            <button type="submit" class="bg-red-600 p-2 rounded text-gold">Search</button>
+        </form>
+    </header>
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+        // Poll for updates every 5 mins
+        setInterval(() => {
+            fetch('/api/news')
+                .then(res => res.json())
+                .then(data => {
+                    // Simple DOM update (replace grid content)
+                    const main = document.querySelector('main');
+                    main.innerHTML = data.map(item => `
+                        <div class="card">
+                            <img src="${item.image_url || 'https://via.placeholder.com/400x200'}" alt="Celebrity" class="w-full h-48 object-cover mb-2">
+                            <h2 class="text-xl glamour">${item.headline}</h2>
+                            <p>${item.snippet}</p>
+                            <a href="/article/${item.id}" class="text-gold">Read More</a>
+                        </div>
+                    `).join('');
+                });
+        }, 300000);
+    </script>
+</body>
+</html>
